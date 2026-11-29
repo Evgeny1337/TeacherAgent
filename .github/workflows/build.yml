@@ -59,5 +59,7 @@ jobs:
           zip -r TeacherAgent.zip TeacherAgent.app
           scp -i ~/.ssh/deploy_key TeacherAgent.zip \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/updates/
-  
+          echo "{\"date\":\"$(git show -s --format=%cI ${{ github.sha }})\"}" > ./about.json
+          scp -i ~/.ssh/deploy_key ./about.json \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/updates/
           
