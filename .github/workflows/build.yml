@@ -35,6 +35,7 @@ jobs:
           RAG_PATH_SIMILAR=/api/teacher/similar
           RAG_PATH_HISTORY=/api/teacher/history/
           RAG_PATH_LESSON_DATA=/api/teacher/{lesson_id}/data/
+          UPDATE_SECRET=${{ secrets.UPDATE_SECRET }}
           EOF
           SP="env/lib/python3.14/site-packages"
           MAGIKA="$SP/magika"
