@@ -9,6 +9,7 @@ if str(ROOT) not in sys.path:
 from nicegui import ui, native
 
 from ui.components.layout import build_ui
+from ui.components.update_component import mount_update_controls
 from ui.state.lesson_state import AppState
 
 
@@ -16,8 +17,10 @@ from ui.state.lesson_state import AppState
 def index() -> None:
     ui.colors(primary="#1F4E79")
     ui.query("body").classes("bg-grey-2")
-    with ui.header().classes("items-center px-4"):
+    with ui.header().classes("items-center px-4 gap-3"):
         ui.label("TeacherAgent").classes("text-h6 text-white")
+        ui.space()
+        mount_update_controls()
     build_ui(AppState())
 
 

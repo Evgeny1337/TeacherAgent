@@ -57,6 +57,7 @@ jobs:
             --add-data "${SP}/mddocx/math:mddocx/math" \
             --add-data "${SP}/docxcompose/templates:docxcompose/templates" \
             --add-data "about.json:." \
+            --add-data "update/install_helper.sh:update" \
             ui/app.py
           cd dist
           zip -r TeacherAgent.zip TeacherAgent.app
