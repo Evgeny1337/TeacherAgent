@@ -25,6 +25,7 @@ def _default_lesson_dir() -> str:
 
 
 API_KEY = os.environ.get("API_KEY", "")
+UPDATE_SECRET = os.environ.get("UPDATE_SECRET", "")
 LESSON_DIR = os.environ.get("LESSON_DIR") or _default_lesson_dir()
 RAG_URL = os.environ.get("RAG_URL", "").rstrip("/")
 RAG_PATH_SAVE = os.environ.get("RAG_PATH_SAVE", "/api/teacher/")
@@ -32,6 +33,12 @@ RAG_PATH_SIMILAR = os.environ.get("RAG_PATH_SIMILAR", "/api/teacher/similar")
 RAG_PATH_HISTORY = os.environ.get("RAG_PATH_HISTORY", "/api/teacher/history/")
 RAG_PATH_LESSON_DATA = os.environ.get(
     "RAG_PATH_LESSON_DATA", "/api/teacher/{lesson_id}/data/"
+)
+RAG_PATH_UPDATE_INFO = os.environ.get(
+    "RAG_PATH_UPDATE_INFO", "/api/update/info"
+)
+RAG_PATH_UPDATE_DOWNLOAD = os.environ.get(
+    "RAG_PATH_UPDATE_DOWNLOAD", "/api/update/download"
 )
 
 
